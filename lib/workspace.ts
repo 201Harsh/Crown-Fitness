@@ -2,6 +2,7 @@ import {
   type PlanId, type ReminderStage, dateAfter, dateLabel, maxCheckIns, membershipPeriod, normalisePhone, planFor, plans,
   reminderStage, reminderText, statusFor, today,
 } from './rules.ts';
+import { type Extras, sampleExtras } from './gym-extras.ts';
 
 export const methods = ['UPI', 'Card', 'Cash', 'Bank transfer'] as const;
 export type Method = (typeof methods)[number];
@@ -15,8 +16,8 @@ export type Visit = { id: string; memberId: string; name: string; date: string; 
 export type Lead = { id: string; name: string; phone: string; interest: string; date: string; status: LeadStatus; source: string; memberId?: string };
 export type Message = { key: string; memberId: string; name: string; stage: ReminderStage; text: string; date: string };
 export type Gym = { name: string; address: string; phone: string; hours: string };
-export type Workspace = {
-  version: 2;
+export type Workspace = Extras & {
+  version: 3;
   members: Member[]; periods: Period[]; payments: Payment[]; visits: Visit[]; leads: Lead[]; messages: Message[];
   reminders: { enabled: boolean; lastRun: string | null };
   gym: Gym;
@@ -37,7 +38,8 @@ const methodFor = (value: unknown): Method => {
 
 export function emptyWorkspace(): Workspace {
   return {
-    version: 2, members: [], periods: [], payments: [], visits: [], leads: [], messages: [],
+    version: 3, members: [], periods: [], payments: [], visits: [], leads: [], messages: [],
+    staff: [], salaries: [], expenses: [], classes: [], products: [], invoices: [], campaigns: [], tasks: [], workouts: [], challenges: [],
     reminders: { enabled: true, lastRun: null },
     gym: {
       name: 'Crown Fitness', phone: '+91 81415 21111', hours: 'Monday to Saturday',
@@ -158,6 +160,7 @@ export function sampleWorkspace(day = today()): Workspace {
       });
     });
   data.reminders.lastRun = data.messages.length ? `${data.messages[0].date}T03:30:00.000Z` : null;
+  Object.assign(data, sampleExtras(day, data.members, random));
   return data;
 }
 
@@ -214,7 +217,17 @@ export type Action =
   | { type: 'convert-enquiry'; id: string; plan: PlanId; method: Method | ''; consent: boolean }
   | { type: 'set-reminders'; enabled: boolean }
   | { type: 'run-reminders' }
-  | { type: 'save-gym'; name: string; address: string; phone: string; hours: string };
+  | { type: 'save-gym'; name: string; address: string; phone: string; hours: string }
+  | { type: 'pay-salary'; id: string }
+  | { type: 'add-expense'; description: string; category: string; amount: number }
+  | { type: 'book-class'; id: string }
+  | { type: 'sell-product'; id: string; qty: number; customer: string }
+  | { type: 'restock'; id: string; qty: number }
+  | { type: 'send-campaign'; name: string; audience: string; message: string }
+  | { type: 'toggle-task'; id: string }
+  | { type: 'add-task'; title: string; assignee: string; due: string; priority: 'High' | 'Medium' | 'Low' }
+  | { type: 'assign-workout'; id: string; memberId: string }
+  | { type: 'join-challenge'; id: string; memberId: string };
 
 export function apply(data: Workspace, action: Action, day = today(), now = new Date()): string {
   switch (action.type) {
@@ -293,6 +306,82 @@ export function apply(data: Workspace, action: Action, day = today(), now = new 
       }
       data.reminders.lastRun = now.toISOString();
       return queue.length ? `${queue.length} reminder${queue.length === 1 ? '' : 's'} recorded. In this demo no WhatsApp message is actually sent.` : 'Nobody is due a reminder right now.';
+    }
+    case 'pay-salary': {
+      const person = data.staff.find((item) => item.id === action.id);
+      if (!person) throw new ActionError('That team member is no longer listed.');
+      const month = day.slice(0, 7);
+      if (data.salaries.some((item) => item.staffId === person.id && item.month === month)) throw new ActionError(`${person.name} is already paid for this month.`);
+      data.salaries.unshift({ id: id('SAL-'), staffId: person.id, name: person.name, amount: person.salary, month, date: day });
+      return `Salary of ₹${person.salary.toLocaleString('en-IN')} paid to ${person.name}.`;
+    }
+    case 'add-expense': {
+      const amount = Number(action.amount);
+      if (!Number.isSafeInteger(amount) || amount < 1 || amount > 10_000_000) throw new ActionError('Enter the amount in whole rupees.');
+      data.expenses.unshift({ id: id('EXP-'), description: clean(action.description, 'description', 100), category: clean(action.category, 'category', 40), amount, date: day });
+      return 'Expense recorded.';
+    }
+    case 'book-class': {
+      const session = data.classes.find((item) => item.id === action.id);
+      if (!session) throw new ActionError('That class is no longer on the timetable.');
+      if (session.booked >= session.capacity) throw new ActionError(`${session.name} is full.`);
+      session.booked += 1;
+      return `Spot booked in ${session.name}.`;
+    }
+    case 'sell-product': {
+      const product = data.products.find((item) => item.id === action.id);
+      const qty = Number(action.qty);
+      if (!product) throw new ActionError('That product is no longer listed.');
+      if (!Number.isSafeInteger(qty) || qty < 1) throw new ActionError('Enter a quantity.');
+      if (qty > product.stock) throw new ActionError(`Only ${product.stock} left in stock.`);
+      const total = product.price * qty;
+      product.stock -= qty;
+      data.invoices.unshift({ id: `GST-${1001 + data.invoices.length}`, customer: clean(action.customer, 'customer', 80, false) || 'Walk-in customer', product: product.name, qty, total, tax: total - Math.round(total / (1 + product.gst / 100)), date: day });
+      return `GST invoice for ₹${total.toLocaleString('en-IN')} created.`;
+    }
+    case 'restock': {
+      const product = data.products.find((item) => item.id === action.id);
+      if (!product) throw new ActionError('That product is no longer listed.');
+      product.stock += Math.max(1, Math.floor(Number(action.qty) || 0));
+      return `${product.name} restocked.`;
+    }
+    case 'send-campaign': {
+      const audiences: Record<string, number> = {
+        'Active members': data.members.filter((m) => m.consent && statusFor(m.ends, day) !== 'Expired').length,
+        'Ending this week': data.members.filter((m) => m.consent && statusFor(m.ends, day) === 'Expiring').length,
+        'Ended memberships': data.members.filter((m) => m.consent && statusFor(m.ends, day) === 'Expired').length,
+        'Open enquiries': data.leads.filter((lead) => lead.status !== 'Joined' && lead.status !== 'Not interested').length,
+      };
+      const recipients = audiences[action.audience];
+      if (recipients === undefined) throw new ActionError('Choose who receives it.');
+      if (!recipients) throw new ActionError('Nobody in this group has opted in to WhatsApp.');
+      data.campaigns.unshift({ id: id('CMP-'), name: clean(action.name, 'campaign name', 60), audience: action.audience, message: clean(action.message, 'message', 500), recipients, date: day });
+      return `Campaign recorded for ${recipients} people. In this demo nothing is sent.`;
+    }
+    case 'toggle-task': {
+      const task = data.tasks.find((item) => item.id === action.id);
+      if (!task) throw new ActionError('That task is no longer listed.');
+      task.done = !task.done;
+      return task.done ? 'Task done.' : 'Task reopened.';
+    }
+    case 'add-task':
+      data.tasks.unshift({ id: id('TK-'), title: clean(action.title, 'task', 120), assignee: clean(action.assignee, 'assignee', 80, false), due: action.due || day, priority: action.priority, done: false });
+      return 'Task added.';
+    case 'assign-workout': {
+      const plan = data.workouts.find((item) => item.id === action.id);
+      const member = memberFor(data, action.memberId);
+      if (!plan) throw new ActionError('That plan is no longer listed.');
+      if (plan.members.includes(member.id)) throw new ActionError(`${member.name} already follows this plan.`);
+      plan.members.push(member.id);
+      return `${plan.name} assigned to ${member.name}.`;
+    }
+    case 'join-challenge': {
+      const challenge = data.challenges.find((item) => item.id === action.id);
+      const member = memberFor(data, action.memberId);
+      if (!challenge) throw new ActionError('That challenge is no longer listed.');
+      if (challenge.participants.some((item) => item.memberId === member.id)) throw new ActionError(`${member.name} has already joined.`);
+      challenge.participants.push({ memberId: member.id, name: member.name, progress: 0 });
+      return `${member.name} joined ${challenge.name}.`;
     }
     case 'save-gym':
       data.gym = {

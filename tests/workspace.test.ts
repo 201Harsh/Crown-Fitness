@@ -75,3 +75,19 @@ test('payments are validated', () => {
   apply(data, { type: 'record-payment', id: member.id, amount: 2500, method: 'UPI', note: 'Personal training' }, day, at);
   assert.equal(data.payments[0].amount, 2500);
 });
+
+test('gym modules: payroll once a month, stock limits sales, classes fill up', () => {
+  const data = sampleWorkspace(day);
+  apply(data, { type: 'pay-salary', id: 'ST-1' }, day, at);
+  assert.throws(() => apply(data, { type: 'pay-salary', id: 'ST-1' }, day, at), /already paid/);
+  const whey = data.products.find((item) => item.id === 'SP-1')!;
+  assert.throws(() => apply(data, { type: 'sell-product', id: whey.id, qty: whey.stock + 1, customer: '' }, day, at), /left in stock/);
+  apply(data, { type: 'sell-product', id: whey.id, qty: 1, customer: '' }, day, at);
+  assert.equal(data.invoices[0].customer, 'Walk-in customer');
+  assert.equal(data.invoices[0].total, whey.price);
+  const session = data.classes[0];
+  session.booked = session.capacity;
+  assert.throws(() => apply(data, { type: 'book-class', id: session.id }, day, at), /full/);
+  apply(data, { type: 'toggle-task', id: 'TK-1' }, day, at);
+  assert.equal(data.tasks.find((task) => task.id === 'TK-1')!.done, true);
+});

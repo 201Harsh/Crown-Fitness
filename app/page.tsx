@@ -1,11 +1,10 @@
-import { Coaching } from '@/components/landing/Coaching';
+import { ExperienceRing } from '@/components/landing/ExperienceRing';
 import { Faq } from '@/components/landing/Faq';
 import { Hero } from '@/components/landing/Hero';
-import { Memberships } from '@/components/landing/Memberships';
-import { Reveal } from '@/components/landing/Reveal';
+import { Motion } from '@/components/landing/Motion';
+import { Coaching, Facilities, Manifesto, Marquee, Memberships, Tour } from '@/components/landing/Sections';
 import { SiteFooter } from '@/components/landing/SiteFooter';
 import { SiteHeader } from '@/components/landing/SiteHeader';
-import { Spaces } from '@/components/landing/Spaces';
 import { Visit } from '@/components/landing/Visit';
 import './landing.css';
 
@@ -32,14 +31,18 @@ export default function HomePage() {
       <SiteHeader />
       <main id="main" className="landing">
         <Hero />
-        <Spaces />
+        <ExperienceRing />
+        <Manifesto />
+        <Facilities />
+        <Marquee />
+        <Tour />
         <Coaching />
         <Memberships />
         <Faq />
         <Visit />
       </main>
       <SiteFooter />
-      <Reveal />
+      <Motion />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
     </>
   );

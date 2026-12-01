@@ -1,119 +1,105 @@
 'use client';
 
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { useState } from 'react';
-import { dateAfter, dateLabel, money, plans, statusFor } from '@/lib/rules';
+import { dateAfter, dateLabel, plans, statusFor } from '@/lib/rules';
+import { leadStatuses } from '@/lib/workspace';
 import { MemberForm } from '../forms';
-import { useMemberModal } from '../member-modal';
 import { useWorkspace } from '../store';
-import { BarChart, Empty, Figures, Modal, PageHead, Panel, Pill, StatusPill, relative } from '../ui';
+import { BarChart, HBars, Modal, PageHead, Panel, Segmented, SplitBar } from '../ui';
 
-const planName = (id: string) => plans.find((plan) => plan.id === id)?.name ?? '';
 const monthKey = (date: string) => date.slice(0, 7);
+const rupeesShort = (value: number) => (value >= 100000 ? `₹${(value / 100000).toFixed(1)}L` : value >= 1000 ? `₹${Math.round(value / 1000)}k` : `₹${value}`);
+const hourLabel = (hour: number) => `${hour % 12 || 12}${hour < 12 ? 'am' : 'pm'}`;
 
+/** The overview is charts only: money, members, attendance, enquiries and renewals, each one click from its screen. */
 export function Overview() {
   const { data, day } = useWorkspace();
-  const member = useMemberModal();
+  const router = useRouter();
   const [adding, setAdding] = useState(false);
+  const [months, setMonths] = useState<'6' | '12'>('6');
+  const [days, setDays] = useState<'7' | '14' | '28'>('14');
 
-  const active = data.members.filter((item) => statusFor(item.ends, day) !== 'Expired');
-  const dueSoon = data.members.filter((item) => item.ends >= day && item.ends <= dateAfter(day, 7)).sort((a, b) => a.ends.localeCompare(b.ends));
-  const lapsed = data.members.filter((item) => item.ends < day && item.ends >= dateAfter(day, -14)).sort((a, b) => b.ends.localeCompare(a.ends));
-  const renewals = [...lapsed, ...dueSoon];
-
-  // This month against the same number of days last month.
   const [year, month] = day.split('-').map(Number);
-  const lastMonth = new Date(Date.UTC(year, month - 2, 1)).toISOString().slice(0, 7);
-  const lastMonthDays = new Date(Date.UTC(year, month - 1, 0)).getUTCDate();
-  const sameDayLastMonth = `${lastMonth}-${String(Math.min(Number(day.slice(8)), lastMonthDays)).padStart(2, '0')}`;
-  const thisMonthTotal = data.payments.filter((p) => monthKey(p.date) === monthKey(day)).reduce((sum, p) => sum + p.amount, 0);
-  const lastMonthToDate = data.payments.filter((p) => monthKey(p.date) === lastMonth && p.date <= sameDayLastMonth).reduce((sum, p) => sum + p.amount, 0);
+  const monthKeys = Array.from({ length: Number(months) }, (_, index) => new Date(Date.UTC(year, month - Number(months) + index, 1)).toISOString().slice(0, 7));
+  const collections = monthKeys.map((key) => {
+    const value = data.payments.filter((p) => monthKey(p.date) === key).reduce((sum, p) => sum + p.amount, 0);
+    const current = key === monthKey(day);
+    return { label: dateLabel(`${key}-01`, { month: 'short' }), value, highlight: current, title: `${dateLabel(`${key}-01`, { month: 'long', year: 'numeric' })}${current ? ' so far' : ''}: ₹${value.toLocaleString('en-IN')}` };
+  });
 
-  const weekday = new Date(day).getUTCDay();
-  const todayVisits = data.visits.filter((visit) => visit.date === day).length;
-  const sameWeekdays = [7, 14, 21].map((back) => dateAfter(day, -back));
-  const usual = Math.round(sameWeekdays.reduce((sum, date) => sum + data.visits.filter((visit) => visit.date === date).length, 0) / sameWeekdays.length);
-  const newEnquiries = data.leads.filter((lead) => lead.status === 'New');
-  // Everyone still to follow up, newest first: new, then contacted, then visits booked.
-  const order = ['New', 'Contacted', 'Visit booked'];
-  const toCall = data.leads.filter((lead) => order.includes(lead.status)).sort((a, b) => order.indexOf(a.status) - order.indexOf(b.status) || b.date.localeCompare(a.date));
+  const byStatus = (['Active', 'Expiring', 'Expired'] as const).map((status) => ({ status, count: data.members.filter((item) => statusFor(item.ends, day) === status).length }));
+  const active = data.members.filter((item) => statusFor(item.ends, day) !== 'Expired');
+  const byPlan = plans.map((plan) => ({ label: plan.name, value: active.filter((item) => item.plan === plan.id).length }));
 
-  const months = Array.from({ length: 6 }, (_, index) => new Date(Date.UTC(year, month - 6 + index, 1)).toISOString().slice(0, 7));
-  const collections = months.map((key) => ({
-    label: dateLabel(`${key}-01`, { month: 'short' }) + (key === monthKey(day) ? ' so far' : ''),
-    value: data.payments.filter((p) => monthKey(p.date) === key).reduce((sum, p) => sum + p.amount, 0),
-    highlight: key === monthKey(day),
-  }));
-  const weekdayName = dateLabel(day, { weekday: 'long' });
+  const checkins = Array.from({ length: Number(days) }, (_, index) => {
+    const date = dateAfter(day, index - Number(days) + 1);
+    const count = data.visits.filter((visit) => visit.date === date).length;
+    return { label: dateLabel(date, { day: 'numeric' }), value: count, highlight: date === day, title: `${dateLabel(date, { weekday: 'short', day: 'numeric', month: 'short' })}: ${count} check-ins` };
+  });
+
+  const recent = data.visits.filter((visit) => visit.date >= dateAfter(day, -27));
+  const openDays = new Set(recent.map((visit) => visit.date)).size || 1;
+  const nowHour = Number(new Intl.DateTimeFormat('en-GB', { hour: 'numeric', hourCycle: 'h23', timeZone: 'Asia/Kolkata' }).format(new Date()));
+  const hours = Array.from({ length: 16 }, (_, index) => index + 6).map((hour) => {
+    const average = recent.filter((visit) => Number(visit.time.slice(0, 2)) === hour).length / openDays;
+    return { label: hourLabel(hour), value: Math.round(average * 10) / 10, highlight: hour === nowHour, title: `${hourLabel(hour)}: ${average.toFixed(1)} check-ins on an average day` };
+  });
+
+  const weeks = [
+    { label: 'Ended', from: -14, to: -1 },
+    { label: 'This week', from: 0, to: 6 },
+    { label: 'Next week', from: 7, to: 13 },
+    { label: 'In 2 weeks', from: 14, to: 20 },
+    { label: 'In 3 weeks', from: 21, to: 27 },
+  ].map(({ label, from, to }) => {
+    const count = data.members.filter((item) => item.ends >= dateAfter(day, from) && item.ends <= dateAfter(day, to)).length;
+    return { label, value: count, highlight: label === 'This week', title: `${label}: ${count} memberships` };
+  });
+
+  const pipeline = leadStatuses.map((status) => ({ label: status, value: data.leads.filter((lead) => lead.status === status).length, highlight: status === 'New' }));
+  const dueSoon = weeks[1].value;
 
   return (
     <>
-      <PageHead
-        title="Overview"
-        subline={`${dueSoon.length} memberships end in the next 7 days and ${lapsed.length} ended in the last 2 weeks.`}
-      >
+      <PageHead title="Overview" subline={`${dueSoon} memberships end this week and ${weeks[0].value} ended in the last two weeks. Select any bar to open its list.`}>
         <Link className="btn btn-ghost" href="/dashboard/check-ins">Check someone in</Link>
         <button type="button" className="btn btn-primary" onClick={() => setAdding(true)}>Add member</button>
       </PageHead>
 
-      <Figures items={[
-        { label: 'Active members', value: active.length, note: `${data.members.length} in total` },
-        { label: 'Collected this month', value: money(thisMonthTotal), note: `${money(lastMonthToDate)} by ${dateLabel(sameDayLastMonth, { day: 'numeric', month: 'short' })}` },
-        { label: 'Check-ins today', value: todayVisits, note: weekday === 0 ? 'Closed on Sundays' : `Usually ${usual} on a ${weekdayName}` },
-        { label: 'New enquiries', value: newEnquiries.length, note: 'Waiting for a call' },
-      ]} />
-
       <div className="grid-2-1">
-        <Panel title="Renewals due" action={<Link className="text-link" href="/dashboard/renewals">All renewals</Link>}>
-          {renewals.length ? (
-            <ul className="rows">
-              {renewals.slice(0, 6).map((item) => (
-                <li key={item.id}>
-                  <button type="button" className="row-main" onClick={() => member.open(item.id)}>
-                    <strong>{item.name}</strong>
-                    <span>{planName(item.plan)} · {item.ends < day ? 'ended' : 'ends'} {relative(item.ends, day)}</span>
-                  </button>
-                  <StatusPill status={statusFor(item.ends, day)} />
-                  <button type="button" className="btn btn-ghost btn-small" onClick={() => member.open(item.id, 'renew')}>Renew</button>
-                </li>
-              ))}
-            </ul>
-          ) : <Empty>Nobody’s membership ends this week.</Empty>}
+        <Panel title="Collections" action={<Segmented label="Range" value={months} onChange={setMonths} options={[{ value: '6', label: '6 months' }, { value: '12', label: '12 months' }]} />}>
+          <BarChart data={collections} label="Membership collections by month" format={rupeesShort} height={260} onSelect={() => router.push('/dashboard/payments')} />
         </Panel>
-        <Panel title="Enquiries to follow up" action={<Link className="text-link" href="/dashboard/enquiries">All enquiries</Link>}>
-          {toCall.length ? (
-            <ul className="rows">
-              {toCall.slice(0, 6).map((lead) => (
-                <li key={lead.id}>
-                  <div className="row-main"><strong>{lead.name}</strong><span>{lead.interest} · {relative(lead.date, day)}</span></div>
-                  <Pill tone={lead.status === 'New' ? 'warning' : 'neutral'}>{lead.status}</Pill>
-                </li>
-              ))}
-            </ul>
-          ) : <Empty>No new enquiries. Website requests appear here.</Empty>}
+        <Panel title={`Members (${data.members.length})`}>
+          <SplitBar parts={byStatus} onSelect={(status) => router.push(status === 'Active' ? '/dashboard/members' : '/dashboard/renewals')} />
+          <h3 className="panel-sub">Active members by plan</h3>
+          <HBars rows={byPlan} onSelect={() => router.push('/dashboard/members')} />
         </Panel>
       </div>
 
       <div className="grid-2-1">
-        <Panel title="Collections by month">
-          <BarChart height={222} data={collections} label="Membership collections for the last six months" format={(value) => (value >= 1000 ? `₹${Math.round(value / 1000)}k` : `₹${value}`)} />
+        <Panel title="Check-ins" action={<Segmented label="Range" value={days} onChange={setDays} options={[{ value: '7', label: '7 days' }, { value: '14', label: '14 days' }, { value: '28', label: '28 days' }]} />}>
+          <BarChart data={checkins} label="Check-ins per day" format={(count) => String(count)} height={240} onSelect={() => router.push('/dashboard/check-ins')} />
         </Panel>
-        <Panel title="Latest payments" action={<Link className="text-link" href="/dashboard/payments">All payments</Link>}>
-          <ul className="rows">
-            {data.payments.slice(0, 5).map((payment) => (
-              <li key={payment.id}>
-                <div className="row-main"><strong>{payment.name}</strong><span>{payment.note} · {relative(payment.date, day)}</span></div>
-                <span className="num">{money(payment.amount)}</span>
-              </li>
-            ))}
-          </ul>
+        <Panel title="Enquiries">
+          <HBars rows={pipeline} onSelect={() => router.push('/dashboard/enquiries')} />
+        </Panel>
+      </div>
+
+      <div className="grid-2-1">
+        <Panel title="Busiest hours, average day">
+          <BarChart data={hours} label="Average check-ins by hour over the last four weeks" format={(count) => String(count)} height={220} />
+        </Panel>
+        <Panel title="Renewals ahead">
+          <BarChart data={weeks} label="Memberships ending by week" format={(count) => String(count)} height={220} onSelect={() => router.push('/dashboard/renewals')} />
         </Panel>
       </div>
 
       <Modal title="Add member" open={adding} onClose={() => setAdding(false)}>
         <MemberForm onDone={() => setAdding(false)} />
       </Modal>
-      {member.modal}
     </>
   );
 }

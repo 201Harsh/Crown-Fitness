@@ -1,46 +1,46 @@
 /*
- * Crown Fitness colour roles, taken from the club's own sign and logo: black, off-white and the crown's gold.
- * Text colours are checked at 4.5:1 or better on the ground and surface they sit on, in both themes.
+ * Crown Fitness colour roles. Light is the default; dark is one switch away.
+ * Gold is an accent (marks, a featured plan, the 3D metal), never a page fill.
  */
 :root,
-:root[data-theme='dark'] {
-  color-scheme: dark;
-  --ground: #0e0e0d;
-  --surface: #171716;
-  --raised: #21201e;
-  --step: #2b2a27;
-  --ink: #f2f1ee;
-  --muted: #a8a59e;
-  --line: #2d2c29;
-  --control: #45433f;
-  --gold: #d4a656;        /* fills: the plate, the 12-month plan, the main data series */
-  --gold-ink: #e2bb6f;    /* gold used as text or a thin mark */
-  --on-gold: #17120a;
-  --primary: #f2f1ee;     /* the one filled action */
-  --on-primary: #0e0e0d;
-  --positive: #5fcf8f;
-  --negative: #f08a7c;
-  --scrim: rgb(0 0 0 / 0.55);
-}
-
 :root[data-theme='light'] {
   color-scheme: light;
-  --ground: #f5f5f3;
-  --surface: #ffffff;
+  --ground: #ffffff;
+  --surface: #f5f4f1;
   --raised: #ebeae6;
-  --step: #e0dfda;
-  --ink: #121211;
-  --muted: #5b5954;
-  --line: #e3e2de;
-  --control: #c9c7c1;
-  --gold: #cf9c45;
+  --step: #e1dfda;
+  --ink: #0d0d0c;
+  --muted: #5d5b56;
+  --line: #e7e6e2;
+  --control: #cfcdc7;
+  --gold: #b48c4c;
   --gold-ink: #85601f;
-  --on-gold: #17120a;
-  --primary: #121211;
+  --on-gold: #ffffff;
+  --primary: #0d0d0c;
   --on-primary: #ffffff;
   --positive: #1f7a47;
   --negative: #b42a22;
   --scrim: rgb(0 0 0 / 0.4);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --ground: #0b0b0a;
+  --surface: #151513;
+  --raised: #1e1d1b;
+  --step: #292825;
+  --ink: #f3f1ec;
+  --muted: #a6a39b;
+  --line: #262522;
+  --control: #3e3c38;
+  --gold: #c9a568;
+  --gold-ink: #d9b97c;
+  --on-gold: #0b0b0a;
+  --primary: #f3f1ec;
+  --on-primary: #0b0b0a;
+  --positive: #5fcf8f;
+  --negative: #f08a7c;
+  --scrim: rgb(0 0 0 / 0.55);
 }
 
 :root {
@@ -62,7 +62,7 @@ body {
   color: var(--ink);
   font: 400 1rem/1.55 var(--font-text);
   -webkit-font-smoothing: antialiased;
-  transition: background-color 200ms, color 200ms;
+  transition: background-color 250ms, color 250ms;
 }
 
 h1, h2, h3, h4, p, figure, blockquote, dl, dd, ul, ol { margin: 0; }
@@ -74,8 +74,8 @@ button { cursor: pointer; }
 button:disabled { cursor: not-allowed; opacity: 0.6; }
 [hidden] { display: none !important; }
 
-:focus-visible { outline: 2px solid var(--gold-ink); outline-offset: 3px; }
-::selection { background: var(--gold); color: var(--on-gold); }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+::selection { background: var(--ink); color: var(--ground); }
 
 .sr-only {
   position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden;
@@ -98,9 +98,9 @@ button:disabled { cursor: not-allowed; opacity: 0.6; }
 .theme-toggle:hover { background: var(--raised); }
 .theme-toggle svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
 
+.not-found { display: grid; gap: 12px; place-content: center; min-height: 100svh; padding: 24px; text-align: center; }
+.not-found h1 { font: 700 56px/1 var(--font-text); letter-spacing: -0.04em; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
-
-.not-found { display: grid; gap: 12px; place-content: center; min-height: 100svh; padding: 24px; text-align: center; }
-.not-found h1 { font: italic 700 64px/1 var(--font-head); text-transform: uppercase; }

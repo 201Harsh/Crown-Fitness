@@ -5,7 +5,7 @@ export function SiteFooter() {
   const year = new Date().getFullYear();
   return (
     <footer className="site-footer">
-      <p className="footer-mark" aria-hidden="true">Crown Fitness</p>
+      <p className="footer-mark" aria-hidden="true">{[...'CROWN'].map((letter, index) => <span key={index} className="char">{letter}</span>)}</p>
       <div className="footer-grid">
         <div>
           <h2 className="footer-title">Visit</h2>

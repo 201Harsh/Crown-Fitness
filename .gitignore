@@ -1,5 +1,18 @@
-.env
-.data/
+# dependencies
 node_modules/
-public/experience/
+
+# next.js
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+
+# local env and data
+.env
+.env*.local
+.data/
+.vercel/
+
+# tooling
+.taste-skill/
 *.log

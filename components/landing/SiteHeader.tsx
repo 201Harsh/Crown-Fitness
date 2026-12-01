@@ -6,6 +6,7 @@ import { useEffect, useState } from 'react';
 import { ThemeToggle } from '../ThemeToggle';
 
 const links = [
+  ['#experience', 'Experience'],
   ['#club', 'The club'],
   ['#coaching', 'Coaching'],
   ['#memberships', 'Memberships'],

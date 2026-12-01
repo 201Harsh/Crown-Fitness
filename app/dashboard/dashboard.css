@@ -2,11 +2,12 @@
  * The demo dashboard. One typeface (DM Sans), flat panels split by 1px lines, colour only on data and status.
  * Grid: canvas max 1240px; two-column rows are 2fr/1fr or 1fr/1fr with one 16px gap.
  */
-:root {
+:root[data-theme='dark'] {
   --pill-pos-bg: #16291e; --pill-pos-ink: #74d79e;
   --pill-warn-bg: #2f2511; --pill-warn-ink: #efc36b;
   --pill-neg-bg: #321b18; --pill-neg-ink: #f59d90;
 }
+:root,
 :root[data-theme='light'] {
   --pill-pos-bg: #ddf4e5; --pill-pos-ink: #0f5130;
   --pill-warn-bg: #fbefd2; --pill-warn-ink: #774705;
@@ -256,3 +257,38 @@ button.row-main:hover strong { text-decoration: underline; text-underline-offset
   .modal-inner { padding: 0; }
   .receipt { border: 0; }
 }
+
+/* ---------- Overview: interactive charts ---------- */
+.grid-2-1 { align-items: stretch; }
+.grid-2-1 > .panel { display: flex; flex-direction: column; }
+.grid-2-1 > .panel > .hbars { flex: 1; align-content: space-evenly; }
+.panel-sub { margin: 20px 0 10px; color: var(--muted); font-size: 13px; font-weight: 500; }
+.chart-col { outline: none; }
+.chart-col.is-clickable { cursor: pointer; }
+.chart-hit { fill: transparent; }
+.chart-bar { transition: opacity 150ms, fill 150ms; }
+.chart-bar.is-dim { opacity: 0.45; }
+.chart-col:hover .chart-bar:not(.is-current), .chart-col:focus-visible .chart-bar:not(.is-current) { fill: var(--muted); }
+.chart-col:focus-visible .chart-hit { stroke: var(--gold); stroke-width: 2; }
+.chart-value { fill: var(--ink); font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.segmented-small button { height: 28px; padding: 0 10px; font-size: 12px; }
+.hbars { display: grid; gap: 6px; }
+.hbar { display: grid; grid-template-columns: minmax(84px, 110px) 1fr 32px; align-items: center; gap: 12px; width: 100%; padding: 6px 4px; border: 0; border-radius: 6px; background: none; font-size: 13px; text-align: left; }
+.hbar:not(:disabled):hover { background: var(--raised); }
+.hbar:disabled { opacity: 1; cursor: default; }
+.hbar-label { color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hbar-track { height: 10px; }
+.hbar-fill { display: block; height: 100%; min-width: 2px; background: var(--step); border-radius: 0 3px 3px 0; transition: width 400ms ease; }
+.hbar-fill.is-current { background: var(--gold); }
+.hbar-value { text-align: right; font-weight: 600; }
+.split-bar { display: flex; gap: 2px; height: 16px; border-radius: 4px; overflow: hidden; background: var(--raised); }
+.split-bar button { display: block; height: 100%; padding: 0; border: 0; transition: filter 150ms; }
+.split-bar button:hover { filter: brightness(1.1); }
+.split-positive { background: var(--positive); }
+.split-warning { background: #d89a2b; }
+.split-negative { background: var(--negative); }
+.split-legend { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 6px 20px; margin-top: 10px; color: var(--muted); font-size: 13px; }
+.split-legend li { display: inline-flex; align-items: center; gap: 6px; }
+.split-legend strong { color: var(--ink); font-weight: 600; }
+.split-dot { width: 8px; height: 8px; border-radius: 2px; }
+@media (max-width: 1100px) { .grid-2-1 > .panel > .hbars { flex: none; } }

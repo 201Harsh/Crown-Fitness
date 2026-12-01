@@ -7,7 +7,7 @@ import type { Pose } from './DumbbellScene';
 
 const DumbbellScene = dynamic(() => import('./DumbbellScene'), { ssr: false });
 
-function canRender3D() {
+export function canRender3D() {
   try {
     const probe = document.createElement('canvas').getContext('webgl2');
     probe?.getExtension('WEBGL_lose_context')?.loseContext();
@@ -16,6 +16,10 @@ function canRender3D() {
     return false;
   }
 }
+
+const chars = (text: string) => [...text].map((char, index) => (
+  <span key={index} className="char" aria-hidden="true">{char === ' ' ? ' ' : char}</span>
+));
 
 export function Hero() {
   const stage = useRef<HTMLElement>(null);
@@ -31,8 +35,7 @@ export function Hero() {
   useEffect(() => {
     const element = stage.current;
     if (!element) return;
-    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduced) { pose.current.intro = 1; return; }
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { pose.current.intro = 1; return; }
 
     let cleanup = () => {};
     let cancelled = false;
@@ -42,18 +45,21 @@ export function Hero() {
       gsap.registerPlugin(ScrollTrigger);
       document.documentElement.classList.add('has-motion');
       const context = gsap.context(() => {
-        gsap.to(pose.current, { intro: 1, duration: 2.2, ease: 'power3.out', delay: 0.15 });
-        gsap.from('.hero-line', { yPercent: 105, duration: 1.1, ease: 'expo.out', stagger: 0.08 });
-        gsap.from('.hero-rise', { y: 24, opacity: 0, duration: 0.9, ease: 'expo.out', stagger: 0.08, delay: 0.35 });
+        gsap.to(pose.current, { intro: 1, duration: 2.4, ease: 'power3.out', delay: 0.2 });
+        gsap.from('.hero-line-a .char', { yPercent: 110, duration: 1.2, ease: 'expo.out', stagger: 0.035 });
+        gsap.from('.hero-line-b .char', { yPercent: 110, duration: 1.2, ease: 'expo.out', stagger: 0.035, delay: 0.15 });
+        gsap.from('.hero-rise', { y: 30, opacity: 0, duration: 1, ease: 'expo.out', stagger: 0.08, delay: 0.5 });
 
+        // The headline parts, the card shrinks into the page, and the dumbbell turns away.
         gsap.timeline({
           defaults: { ease: 'none' },
-          scrollTrigger: { trigger: element, start: 'top top', end: '+=110%', pin: true, scrub: 0.5, invalidateOnRefresh: true, refreshPriority: 1 },
+          scrollTrigger: { trigger: element, start: 'top top', end: '+=100%', pin: true, scrub: 0.6, invalidateOnRefresh: true, refreshPriority: 2 },
         })
           .to(pose.current, { progress: 1, duration: 1 }, 0)
-          .to('.hero-copy', { y: -60, opacity: 0, duration: 0.28 }, 0)
-          .to('.hero-facts', { y: 40, opacity: 0, duration: 0.25 }, 0)
-          .fromTo('.hero-coda', { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.25 }, 0.7);
+          .to('.hero-line-a', { xPercent: -30, opacity: 0, duration: 0.6 }, 0)
+          .to('.hero-line-b', { xPercent: 30, opacity: 0, duration: 0.6 }, 0)
+          .to('.hero-foot', { y: 60, opacity: 0, duration: 0.35 }, 0)
+          .to('.hero-card', { scale: 0.9, borderRadius: 56, duration: 1 }, 0);
       }, element);
 
       const move = (event: PointerEvent) => {
@@ -62,9 +68,6 @@ export function Hero() {
         pose.current.y = (event.clientY / window.innerHeight - 0.5) * 2;
       };
       window.addEventListener('pointermove', move, { passive: true });
-      const refresh = () => ScrollTrigger.refresh();
-      refresh();
-      document.fonts?.ready.then(refresh);
       cleanup = () => {
         window.removeEventListener('pointermove', move);
         context.revert();
@@ -76,29 +79,31 @@ export function Hero() {
 
   return (
     <section className="hero" id="top" ref={stage} aria-labelledby="hero-title">
-      <div className={ready ? 'hero-scene is-ready' : 'hero-scene'} aria-hidden="true">
-        {webgl && <DumbbellScene pose={pose} stage={stage} onReady={() => setReady(true)} />}
-        {webgl === false && <Image className="hero-fallback" src="/assets/crown-mark.webp" alt="" width={128} height={67} />}
-      </div>
-      <div className="hero-copy">
+      <div className="hero-card">
         <h1 id="hero-title" className="hero-title">
-          <span className="hero-mask"><span className="hero-line">Train like</span></span>
-          <span className="hero-mask"><span className="hero-line">royalty</span></span>
+          <span className="sr-only">Train like royalty</span>
+          <span className="hero-line hero-line-a" aria-hidden="true">{chars('Train like')}</span>
+          <span className="hero-line hero-line-b" aria-hidden="true">{chars('Royalty')}</span>
         </h1>
-        <p className="hero-lead hero-rise">
-          A 16,000 sq.&nbsp;ft. gym on the top two floors of H.R. Stone, Anand. Strength, cardio, rooftop training and recovery on one membership.
-        </p>
-        <div className="hero-actions hero-rise">
-          <a className="button button-primary" href="#visit">Book a visit</a>
-          <a className="button button-quiet" href="#memberships">See memberships</a>
+        <div className={ready ? 'hero-scene is-ready' : 'hero-scene'} aria-hidden="true">
+          {webgl && <DumbbellScene pose={pose} stage={stage} onReady={() => setReady(true)} />}
+          {webgl === false && <Image className="hero-fallback" src="/assets/crown-mark.webp" alt="" width={128} height={67} />}
+        </div>
+        <div className="hero-foot">
+          <div className="hero-intro hero-rise">
+            <p>Anand’s biggest gym. 16,000 sq.&nbsp;ft. of strength, conditioning, rooftop training and recovery on the 4th and 5th floors of H.R. Stone.</p>
+            <div className="button-row">
+              <a className="button button-primary" href="#visit">Book a visit</a>
+              <a className="button button-quiet" href="#memberships">See memberships</a>
+            </div>
+          </div>
+          <a className="scroll-cue hero-rise" href="#experience"><span className="scroll-cue-line" aria-hidden="true" />Scroll</a>
+          <div className="hero-badge hero-rise">
+            <Image src="/assets/crown-mark.webp" alt="" width={44} height={23} />
+            <div><strong>Open Monday to Saturday</strong><span>Near Croma, A.V. Road, Anand</span></div>
+          </div>
         </div>
       </div>
-      <dl className="hero-facts hero-rise">
-        <div><dt>Training space</dt><dd>16,000 sq.&nbsp;ft.</dd></div>
-        <div><dt>At H.R. Stone</dt><dd>4th &amp; 5th floor</dd></div>
-        <div><dt>Open</dt><dd>Monday to Saturday</dd></div>
-      </dl>
-      <p className="hero-coda" aria-hidden="true">Two floors. One standard.</p>
     </section>
   );
 }

@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "crown", "runtimeExecutable": "node", "runtimeArgs": ["--watch", "server.mjs"], "port": 3000 }
+  ]
+}

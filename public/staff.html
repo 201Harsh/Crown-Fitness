@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d0c0a">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin Dashboard | Crown Fitness</title>
+  <link rel="icon" href="/assets/crown-mark.webp" type="image/webp">
+  <link rel="preload" href="/assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/staff.css">
+  <script type="module" src="/staff.mjs"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="app">
+    <aside class="sidebar" id="sidebar" aria-label="Admin workspace">
+      <div class="sidebar-head">
+        <a class="brand" href="#dashboard" aria-label="Crown Fitness dashboard">
+          <img src="/assets/crown-mark.webp" alt="" width="38" height="20">
+          <span class="brand-word">Crown <small>Fitness</small></span>
+        </a>
+        <button class="icon-button sidebar-close" type="button" data-close-nav aria-label="Close menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <div class="workspace-card">
+        <span class="workspace-mark" aria-hidden="true">CF</span>
+        <div><strong id="gym-name">Crown Fitness</strong><small>Anand · Main branch</small></div>
+      </div>
+      <nav class="staff-nav" id="staff-nav" aria-label="Dashboard navigation"></nav>
+      <div class="sidebar-foot">
+        <a class="foot-link" href="/">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7M5 10v10h14V10"/></svg>
+          View gym website
+        </a>
+      </div>
+    </aside>
+    <div class="scrim" data-close-nav hidden></div>
+
+    <div class="screen">
+      <header class="topbar">
+        <button class="icon-button menu-button" type="button" id="nav-toggle" aria-controls="sidebar" aria-expanded="false" aria-label="Open menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+        </button>
+        <div class="crumbs"><span id="crumb-group">Overview</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg><strong id="crumb-page">Dashboard</strong></div>
+        <button class="search-button" type="button" data-action="palette">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
+          <span>Search members, pages…</span><kbd>Ctrl K</kbd>
+        </button>
+        <div class="top-tools">
+          <span class="mode-pill" id="mode" hidden></span>
+          <div class="role-switch" role="group" aria-label="View dashboard as">
+            <button type="button" data-role="admin" aria-pressed="true">Super admin</button>
+            <button type="button" data-role="desk" aria-pressed="false">Front desk</button>
+          </div>
+          <div class="profile" id="profile">
+            <span class="avatar avatar-gold" aria-hidden="true">SA</span>
+            <span class="profile-text"><strong>Owner</strong><small id="role-label">Super admin</small></span>
+          </div>
+        </div>
+      </header>
+      <div class="role-banner" id="role-banner" hidden>
+        You’re viewing the dashboard as front desk staff. Finance, team and settings are hidden.
+        <button type="button" data-role="admin">Return to super admin</button>
+      </div>
+      <main id="main" class="content" tabindex="-1" aria-busy="true">
+        <div class="loading" role="status"><span class="spinner" aria-hidden="true"></span>Opening the Crown Fitness workspace…</div>
+      </main>
+    </div>
+  </div>
+
+  <nav class="bottom-nav" id="bottom-nav" aria-label="Quick navigation"></nav>
+
+  <dialog id="panel" aria-labelledby="panel-title">
+    <div class="dialog-head">
+      <h2 id="panel-title">Details</h2>
+      <button type="button" class="icon-button" data-dismiss aria-label="Close">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div id="panel-body" class="dialog-body"></div>
+  </dialog>
+
+  <dialog id="palette" class="palette" aria-label="Search">
+    <div class="palette-input">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
+      <input id="palette-query" type="search" placeholder="Search members, leads or pages" autocomplete="off" aria-label="Search members, leads or pages">
+      <kbd>Esc</kbd>
+    </div>
+    <ul id="palette-results" class="palette-results" role="listbox" aria-label="Results"></ul>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" hidden></div>
+</body>
+</html>

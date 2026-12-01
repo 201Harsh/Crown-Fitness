@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d0c0a">
+  <meta name="description" content="Crown Fitness, Anand. 16,000 sq. ft. of strength, conditioning, rooftop training and recovery across the 4th and 5th floors of H.R. Stone. Book a tour.">
+  <title>Crown Fitness · Train Like Royalty in Anand</title>
+  <link rel="icon" href="/assets/crown-mark.webp" type="image/webp">
+  <link rel="preload" href="/assets/barlow-condensed.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/site.css">
+  <script type="module" src="/site.mjs"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Intro curtain: runs on CSS alone so it always clears, even without scripts. -->
+  <div class="preloader" aria-hidden="true">
+    <div class="preloader-inner">
+      <svg class="preloader-crown" viewBox="0 0 64 44" fill="none">
+        <path d="M7 36 4 9l15 13L32 3l13 19 15-13-3 27Z" />
+        <path d="M8 41h48" />
+      </svg>
+      <div class="preloader-word"><span>Crown</span><span>Fitness</span></div>
+      <div class="preloader-bar"><span></span></div>
+    </div>
+  </div>
+
+  <header class="nav" data-nav>
+    <div class="nav-pill">
+      <a href="#top" class="brand" aria-label="Crown Fitness home">
+        <img src="/assets/crown-mark.webp" alt="" width="38" height="20">
+        <span class="brand-word">Crown <small>Fitness</small></span>
+      </a>
+      <nav id="site-nav" class="site-nav" aria-label="Main navigation">
+        <a href="#club">The club</a>
+        <a href="#tour">Spaces</a>
+        <a href="#coaching">Coaching</a>
+        <a href="#memberships">Memberships</a>
+        <a href="#visit">Visit</a>
+        <a class="mobile-only" href="/staff">Admin dashboard</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="button button-glass nav-admin" href="/staff" data-magnetic>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>
+          <span>Admin dashboard</span>
+        </a>
+        <a class="button button-gold nav-cta" href="#visit" data-interest="Tour" data-magnetic>Book a tour</a>
+      </div>
+      <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <div id="smooth-wrapper">
+    <div id="smooth-content">
+      <main id="main">
+
+        <!-- HERO: 3D dumbbell, split headline, portal reveal on scroll -->
+        <section class="hero" id="top" aria-labelledby="hero-title">
+          <div class="hero-bg" aria-hidden="true">
+            <div class="hero-glow"></div>
+            <div class="hero-rays"></div>
+            <div class="hero-grid"></div>
+          </div>
+          <h1 id="hero-title" class="hero-title">
+            <span class="hero-line hero-line-a"><span data-split>Train like</span></span>
+            <span class="hero-line hero-line-b"><span data-split class="gold-text">Royalty</span></span>
+          </h1>
+          <div class="hero-scene" aria-hidden="true">
+            <img class="hero-fallback" src="/assets/crown-mark.webp" alt="" width="128" height="67">
+          </div>
+          <div class="hero-foot">
+            <div class="hero-intro">
+              <p>Strength, conditioning, rooftop training and recovery. Sixteen thousand square feet in the heart of Anand.</p>
+              <div class="button-row">
+                <a class="button button-gold" href="#memberships" data-magnetic>Explore memberships</a>
+                <a class="button button-glass" href="#visit" data-interest="Tour" data-magnetic>Book a tour</a>
+              </div>
+            </div>
+            <a class="scroll-cue" href="#club" aria-label="Scroll to the club">
+              <span class="scroll-cue-line" aria-hidden="true"></span>
+              <span>Scroll</span>
+            </a>
+            <div class="hero-card glass">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              <div>
+                <strong>Now enrolling</strong>
+                <span>4th &amp; 5th Floor, H.R. Stone, Anand</span>
+              </div>
+            </div>
+          </div>
+          <div class="hero-portal" aria-hidden="true">
+            <picture>
+              <img src="/assets/hero.webp" alt="" width="1055" height="607" loading="eager">
+            </picture>
+            <div class="hero-portal-shade"></div>
+            <p class="hero-portal-copy"><span>Two floors.</span> <span>One standard.</span></p>
+          </div>
+        </section>
+
+        <!-- MANIFESTO: words light up as you scroll -->
+        <section class="manifesto" id="club" aria-label="About the club">
+          <div class="frame">
+            <svg class="manifesto-crown" viewBox="0 0 64 44" fill="none" aria-hidden="true">
+              <path d="M7 36 4 9l15 13L32 3l13 19 15-13-3 27Z" />
+            </svg>
+            <p class="manifesto-text" data-words>Crown Fitness is sixteen thousand square feet of serious training across the top two floors of H.R. Stone. Imported strength equipment, an open-air rooftop, steam and sauna, and coaches on the floor. Built for people who show up.</p>
+          </div>
+        </section>
+
+        <!-- BENTO -->
+        <section class="bento-section" aria-labelledby="bento-title">
+          <div class="frame">
+            <div class="section-head">
+              <h2 id="bento-title" class="display" data-reveal>Everything a serious<br>training day needs</h2>
+              <p data-reveal>Lift, sweat, train under open skies, then recover properly. All of it on one membership.</p>
+            </div>
+
+            <div class="bento">
+              <article class="card card-photo b-strength" data-tilt>
+                <div class="card-media" data-parallax><img src="/assets/strength.webp" alt="Member curling a dumbbell on the strength floor" loading="lazy" width="586" height="335"></div>
+                <div class="card-body">
+                  <span class="chip">Strength floor</span>
+                  <h3>Imported equipment, free weights and resistance machines.</h3>
+                </div>
+              </article>
+
+              <article class="card glass b-area" data-tilt>
+                <div class="area-plan" aria-hidden="true">
+                  <svg viewBox="0 0 200 120" fill="none">
+                    <rect x="4" y="4" width="192" height="112" rx="10" />
+                    <path d="M4 60h70M110 4v50M110 76v40M150 60h46M74 60v56" />
+                    <rect x="20" y="16" width="38" height="28" rx="4" />
+                    <rect x="124" y="16" width="56" height="28" rx="4" />
+                    <circle cx="160" cy="92" r="12" />
+                  </svg>
+                </div>
+                <p class="stat"><span class="stat-num" data-count="16000">16,000</span><span class="stat-unit">sq. ft.</span></p>
+                <p class="card-note">of training space across two floors</p>
+              </article>
+
+              <article class="card glass b-days" data-tilt>
+                <h3 class="card-title">Open six days a week</h3>
+                <ol class="week" aria-label="Opening days">
+                  <li data-day="1"><abbr title="Monday">M</abbr></li>
+                  <li data-day="2"><abbr title="Tuesday">T</abbr></li>
+                  <li data-day="3"><abbr title="Wednesday">W</abbr></li>
+                  <li data-day="4"><abbr title="Thursday">T</abbr></li>
+                  <li data-day="5"><abbr title="Friday">F</abbr></li>
+                  <li data-day="6"><abbr title="Saturday">S</abbr></li>
+                  <li data-day="0" class="is-closed"><abbr title="Sunday, closed">S</abbr></li>
+                </ol>
+                <p class="card-note" id="today-note">Monday to Saturday</p>
+              </article>
+
+              <article class="card card-photo b-rooftop" data-tilt>
+                <div class="card-media" data-parallax><img src="/assets/rooftop.webp" alt="Rooftop functional training rig at sunset" loading="lazy" width="625" height="261"></div>
+                <div class="card-body">
+                  <span class="chip">Open-air rooftop</span>
+                  <h3>Functional and hybrid conditioning above the city.</h3>
+                </div>
+              </article>
+
+              <article class="card glass b-coach" data-tilt>
+                <span class="icon-badge" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="3.5"/><path d="M5 21c.6-4.2 3.3-6.5 7-6.5s6.4 2.3 7 6.5"/></svg>
+                </span>
+                <h3 class="card-title">One-on-one coaching</h3>
+                <p class="card-note">Personal trainers who build your plan and keep you accountable.</p>
+              </article>
+
+              <article class="card glass b-classes" data-tilt>
+                <h3 class="card-title">Group classes</h3>
+                <ul class="pill-list">
+                  <li>Yoga</li><li>Zumba</li><li>Group workouts</li><li>Cardio</li>
+                </ul>
+              </article>
+
+              <article class="card card-photo b-cardio" data-tilt>
+                <div class="card-media" data-parallax><img src="/assets/cardio.webp" alt="Member running on a treadmill on the cardio floor" loading="lazy" width="511" height="317"></div>
+                <div class="card-body">
+                  <span class="chip">Cardio floor</span>
+                  <h3>Build the engine.</h3>
+                </div>
+              </article>
+
+              <article class="card glass b-recover" data-tilt>
+                <span class="icon-badge" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M8 3c-1.5 2 1.5 3 0 5M12 3c-1.5 2 1.5 3 0 5M16 3c-1.5 2 1.5 3 0 5"/><rect x="3" y="11" width="18" height="10" rx="3"/></svg>
+                </span>
+                <h3 class="card-title">Steam &amp; sauna</h3>
+                <p class="card-note">Recovery is part of the programme, not an afterthought.</p>
+              </article>
+
+              <article class="card glass b-cafe" data-tilt>
+                <span class="icon-badge" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M4 9h13v5a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6Z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17M8 3v3M12 3v3"/></svg>
+                </span>
+                <h3 class="card-title">Crown Café</h3>
+                <p class="card-note">Refuel before you head out.</p>
+              </article>
+
+              <article class="card glass b-lockers" data-tilt>
+                <span class="icon-badge" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M12 3v18M8.5 10v2M15.5 10v2"/></svg>
+                </span>
+                <h3 class="card-title">Lockers &amp; showers</h3>
+                <p class="card-note">Train before work. Leave ready for it.</p>
+              </article>
+
+              <article class="card glass b-nutrition" data-tilt>
+                <div class="ring" aria-hidden="true">
+                  <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" class="ring-track"/><circle cx="60" cy="60" r="50" class="ring-fill" pathLength="100"/></svg>
+                  <img src="/assets/crown-mark.webp" alt="" width="128" height="67">
+                </div>
+                <div>
+                  <h3 class="card-title">Nutrition &amp; body composition</h3>
+                  <p class="card-note">Ask for a body composition assessment and nutrition guidance on your tour, so you start from real numbers.</p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- MARQUEE -->
+        <div class="marquee" aria-hidden="true">
+          <div class="marquee-track" data-marquee>
+            <span>Strength</span><i></i><span>Conditioning</span><i></i><span>Rooftop</span><i></i><span>Yoga</span><i></i><span>Zumba</span><i></i><span>Sauna</span><i></i><span>Steam</span><i></i><span>Coaching</span><i></i>
+          </div>
+        </div>
+
+        <!-- HORIZONTAL TOUR -->
+        <section class="tour" id="tour" aria-labelledby="tour-title">
+          <div class="tour-pin">
+            <div class="tour-head frame">
+              <h2 id="tour-title" class="display">Walk the club</h2>
+              <div class="tour-progress" aria-hidden="true"><span data-tour-bar></span></div>
+            </div>
+            <div class="tour-track" data-tour-track>
+              <article class="tour-panel">
+                <div class="tour-media"><img src="/assets/campaign-strength.webp" alt="Athlete deadlifting on the strength floor" loading="lazy" width="764" height="508" data-tour-img></div>
+                <div class="tour-caption glass">
+                  <span class="tour-index">01 / 04</span>
+                  <h3>Strength floor</h3>
+                  <p>Imported strength equipment, free weights and resistance machines for every muscle group.</p>
+                </div>
+              </article>
+              <article class="tour-panel">
+                <div class="tour-media"><img src="/assets/campaign-cardio.webp" alt="Members training on the cardio floor" loading="lazy" width="764" height="508" data-tour-img></div>
+                <div class="tour-caption glass">
+                  <span class="tour-index">02 / 04</span>
+                  <h3>Cardio &amp; classes</h3>
+                  <p>Treadmills and conditioning kit, plus group workouts, yoga and Zumba through the week.</p>
+                </div>
+              </article>
+              <article class="tour-panel">
+                <div class="tour-media"><img src="/assets/campaign-rooftop.webp" alt="Rooftop training area at sunset" loading="lazy" width="764" height="508" data-tour-img></div>
+                <div class="tour-caption glass">
+                  <span class="tour-index">03 / 04</span>
+                  <h3>Open-air rooftop</h3>
+                  <p>Rigs, rings and turf above Anand for functional work and hybrid conditioning.</p>
+                </div>
+              </article>
+              <article class="tour-panel">
+                <div class="tour-media"><img src="/assets/campaign-recovery.webp" alt="Timber sauna with warm lighting" loading="lazy" width="764" height="508" data-tour-img></div>
+                <div class="tour-caption glass">
+                  <span class="tour-index">04 / 04</span>
+                  <h3>Recovery &amp; wellness</h3>
+                  <p>Sauna, steam room, showers and lockers. Finish at Crown Café.</p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- BIG IMAGE PARALLAX STATEMENT -->
+        <section class="statement" aria-labelledby="statement-title">
+          <div class="statement-media" data-statement>
+            <img src="/assets/campaign-hero.webp" alt="Athlete holding a dumbbell in the dimly lit club" loading="lazy" width="1536" height="1024">
+          </div>
+          <div class="statement-copy frame">
+            <h2 id="statement-title" class="display display-xl" data-reveal>Built for the<br>ones who show up</h2>
+          </div>
+        </section>
+
+        <!-- COACHING: stacking cards -->
+        <section class="coaching" id="coaching" aria-labelledby="coaching-title">
+          <div class="frame coaching-layout">
+            <div class="coaching-intro">
+              <h2 id="coaching-title" class="display" data-reveal>Coaching that<br>meets you where<br>you are</h2>
+              <p data-reveal>Whether it’s your first week or your tenth year, there’s a way to train here that fits. Ask about any of these on your tour.</p>
+              <a class="button button-glass" href="#visit" data-interest="Tour" data-magnetic>Ask about coaching</a>
+            </div>
+            <div class="stack">
+              <article class="stack-card" data-stack>
+                <div class="stack-copy">
+                  <h3>Personal training</h3>
+                  <p>Work one-on-one with a coach on technique, programming and progress you can measure.</p>
+                </div>
+                <img src="/assets/campaign-strength.webp" alt="" loading="lazy" width="764" height="508">
+              </article>
+              <article class="stack-card" data-stack>
+                <div class="stack-copy">
+                  <h3>Body composition assessment</h3>
+                  <p>Know where you’re starting. Re-test as you go and watch the numbers move.</p>
+                </div>
+                <img src="/assets/gym.webp" alt="" loading="lazy" width="1050" height="277">
+              </article>
+              <article class="stack-card" data-stack>
+                <div class="stack-copy">
+                  <h3>Nutrition guidance</h3>
+                  <p>Simple, sustainable eating advice that supports the work you put in on the floor.</p>
+                </div>
+                <img src="/assets/campaign-cardio.webp" alt="" loading="lazy" width="764" height="508">
+              </article>
+              <article class="stack-card" data-stack>
+                <div class="stack-copy">
+                  <h3>Group workouts</h3>
+                  <p>Yoga, Zumba and group conditioning for when you want the energy of a room.</p>
+                </div>
+                <img src="/assets/campaign-rooftop.webp" alt="" loading="lazy" width="764" height="508">
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- MEMBERSHIPS -->
+        <section class="memberships" id="memberships" aria-labelledby="memberships-title">
+          <div class="frame">
+            <div class="section-head section-head-center">
+              <h2 id="memberships-title" class="display" data-reveal>Choose your term</h2>
+              <p data-reveal>Pick the length that suits how you train. Commit longer and pay less each month.</p>
+            </div>
+            <ul class="plans">
+              <li class="plan" data-spotlight>
+                <h3 class="plan-term">1 month</h3>
+                <p class="plan-price"><span class="plan-cur">₹</span><span data-count="3599">3,599</span></p>
+                <p class="plan-per">₹3,599 a month</p>
+                <ul class="plan-list">
+                  <li>30 days from your start date</li><li>Renewal reminder on WhatsApp</li><li>Tour the club before you join</li>
+                </ul>
+                <a class="button button-glass" href="#visit" data-interest="monthly" aria-label="Enquire about 1 month, ₹3,599">Enquire</a>
+              </li>
+              <li class="plan" data-spotlight>
+                <h3 class="plan-term">3 months</h3>
+                <p class="plan-price"><span class="plan-cur">₹</span><span data-count="8599">8,599</span></p>
+                <p class="plan-per">₹2,866 a month <span class="save">Save 20%</span></p>
+                <ul class="plan-list">
+                  <li>90 days from your start date</li><li>Renewal reminder on WhatsApp</li><li>Tour the club before you join</li>
+                </ul>
+                <a class="button button-glass" href="#visit" data-interest="quarterly" aria-label="Enquire about 3 months, ₹8,599">Enquire</a>
+              </li>
+              <li class="plan" data-spotlight>
+                <h3 class="plan-term">6 months</h3>
+                <p class="plan-price"><span class="plan-cur">₹</span><span data-count="11499">11,499</span></p>
+                <p class="plan-per">₹1,917 a month <span class="save">Save 47%</span></p>
+                <ul class="plan-list">
+                  <li>180 days from your start date</li><li>Renewal reminder on WhatsApp</li><li>Tour the club before you join</li>
+                </ul>
+                <a class="button button-glass" href="#visit" data-interest="halfyear" aria-label="Enquire about 6 months, ₹11,499">Enquire</a>
+              </li>
+              <li class="plan plan-featured" data-spotlight>
+                <span class="plan-badge">Best value</span>
+                <h3 class="plan-term">12 months</h3>
+                <p class="plan-price"><span class="plan-cur">₹</span><span data-count="19999">19,999</span></p>
+                <p class="plan-per">₹1,667 a month <span class="save">Save 54%</span></p>
+                <ul class="plan-list">
+                  <li>365 days from your start date</li><li>Renewal reminder on WhatsApp</li><li>Tour the club before you join</li>
+                </ul>
+                <a class="button button-gold" href="#visit" data-interest="annual" aria-label="Enquire about 12 months, ₹19,999">Enquire</a>
+              </li>
+            </ul>
+            <p class="plans-note">Savings compared with paying month to month. Personal training is arranged separately with your coach.</p>
+          </div>
+        </section>
+
+        <!-- FAQ -->
+        <section class="faq" aria-labelledby="faq-title">
+          <div class="frame faq-layout">
+            <h2 id="faq-title" class="display" data-reveal>Before you<br>visit</h2>
+            <div class="faq-list">
+              <details class="faq-item glass">
+                <summary>Can I see the club before I join?<span class="faq-icon" aria-hidden="true"></span></summary>
+                <p>Yes. Book a tour with the form below or message us on WhatsApp, and a member of the team will walk you through both floors and the rooftop.</p>
+              </details>
+              <details class="faq-item glass">
+                <summary>When is Crown Fitness open?<span class="faq-icon" aria-hidden="true"></span></summary>
+                <p>Monday to Saturday. Call the front desk on +91 81415 21111 for today’s timings.</p>
+              </details>
+              <details class="faq-item glass">
+                <summary>What can I train at the club?<span class="faq-icon" aria-hidden="true"></span></summary>
+                <p>The strength and cardio floors, the open-air rooftop, group classes including yoga and Zumba, the steam room and sauna, and lockers and showers.</p>
+              </details>
+              <details class="faq-item glass">
+                <summary>Do you offer personal training?<span class="faq-icon" aria-hidden="true"></span></summary>
+                <p>Yes. One-on-one coaching, nutrition guidance and body composition assessments are available. Ask about them on your tour.</p>
+              </details>
+              <details class="faq-item glass">
+                <summary>Where exactly are you?<span class="faq-icon" aria-hidden="true"></span></summary>
+                <p>4th and 5th Floor, H.R. Stone, near Croma on A.V. Road, Anand.</p>
+              </details>
+            </div>
+          </div>
+        </section>
+
+        <!-- VISIT + FORM -->
+        <section class="visit" id="visit" aria-labelledby="visit-title">
+          <div class="visit-bg" aria-hidden="true"><img src="/assets/visit.webp" alt="" loading="lazy" width="470" height="338" data-visit-img></div>
+          <div class="frame visit-layout">
+            <div class="visit-info">
+              <h2 id="visit-title" class="display" data-reveal>Come see it<br>for yourself</h2>
+              <p class="visit-lead" data-reveal>Tell us when suits you and the team will call to arrange your tour.</p>
+              <div class="visit-details">
+                <div class="glass detail">
+                  <span class="icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
+                  <address>4th &amp; 5th Floor, H.R. Stone<br>Near Croma, A.V. Road, Anand</address>
+                </div>
+                <div class="glass detail">
+                  <span class="icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+                  <p>Monday to Saturday</p>
+                </div>
+              </div>
+              <div class="button-row">
+                <a class="button button-glass" href="https://www.google.com/maps/search/?api=1&amp;query=H.R.%20Stone%20Near%20Croma%20A.V.%20Road%20Anand" target="_blank" rel="noopener">Get directions</a>
+                <a class="button button-glass" href="https://wa.me/919825362580" target="_blank" rel="noopener">WhatsApp us</a>
+              </div>
+            </div>
+            <form class="visit-form glass" id="enquiry" data-reveal>
+              <h3>Request a visit</h3>
+              <p id="enquiry-mode"></p>
+              <div class="field">
+                <input id="enquiry-name" name="name" required maxlength="80" autocomplete="name" placeholder=" ">
+                <label for="enquiry-name">Full name</label>
+              </div>
+              <div class="field">
+                <input id="enquiry-phone" name="phone" type="tel" required maxlength="24" autocomplete="tel" placeholder=" ">
+                <label for="enquiry-phone">Mobile number</label>
+              </div>
+              <div class="field field-select">
+                <select id="interest" name="interest">
+                  <option value="Tour">A gym tour</option>
+                  <option value="monthly">1 month membership</option>
+                  <option value="quarterly">3 months membership</option>
+                  <option value="halfyear">6 months membership</option>
+                  <option value="annual">12 months membership</option>
+                </select>
+                <label for="interest">I’m interested in</label>
+              </div>
+              <label class="check-label"><input type="checkbox" name="contact" required><span>Crown Fitness may contact me about this request.</span></label>
+              <button class="button button-gold button-block" type="submit">Request my visit</button>
+              <p id="form-feedback" class="form-feedback" role="status"></p>
+            </form>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <div class="frame">
+          <div class="footer-top">
+            <div class="footer-cta">
+              <p class="footer-lead">Ready when you are.</p>
+              <a class="button button-gold" href="#visit" data-interest="Tour" data-magnetic>Book a tour</a>
+            </div>
+            <div class="footer-cols">
+              <div>
+                <h3>Call</h3>
+                <a href="tel:+918141521111">+91 81415 21111</a>
+                <a href="tel:+918141531111">+91 81415 31111</a>
+              </div>
+              <div>
+                <h3>Follow</h3>
+                <a href="https://www.instagram.com/crown_fitness_anand/" target="_blank" rel="noopener">Instagram</a>
+                <a href="https://wa.me/919825362580" target="_blank" rel="noopener">WhatsApp</a>
+              </div>
+              <div>
+                <h3>Club</h3>
+                <a href="#memberships">Memberships</a>
+                <a href="/staff">Admin dashboard</a>
+              </div>
+            </div>
+          </div>
+          <p class="footer-word" aria-hidden="true" data-footer-word>Crown</p>
+          <div class="footer-bottom">
+            <p>© <span id="year">2026</span> Crown Fitness, Anand</p>
+            <p>Campaign imagery is illustrative.</p>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <div class="cursor" aria-hidden="true" hidden><span class="cursor-dot"></span><span class="cursor-ring"><span class="cursor-label"></span></span></div>
+</body>
+</html>

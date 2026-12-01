@@ -131,16 +131,15 @@ function Dumbbell({ pose, shadow }: { pose: RefObject<Pose>; shadow: RefObject<G
     const base = MathUtils.clamp(aspect * 0.55, 0.42, 0.74);
 
     // Idle: floats and follows the pointer. Scroll: turns one and a quarter times and rises away.
-    g.position.set(s.x * 0.1, Math.sin(t * 0.9) * 0.05 + p * 0.9, p * 1.2);
+    g.position.set(s.x * 0.1, Math.sin(t * 0.9) * 0.05 + p * 0.12, 0);
     g.rotation.set(
       0.3 + s.y * 0.22 - p * 0.5,
       -0.6 + s.x * 0.45 + p * Math.PI * 2.5 - (1 - intro) * Math.PI * 1.3,
       -0.2 + Math.sin(t * 0.45) * 0.05 + p * 0.35,
     );
-    g.scale.setScalar(base * (0.6 + intro * 0.4) * (1 - p * 0.25));
+    g.scale.setScalar(base * (0.6 + intro * 0.4) * (1 + p * 0.18));
     if (shadow.current) {
-      shadow.current.scale.setScalar(base * (1 - p));
-      shadow.current.visible = p < 0.95;
+      shadow.current.scale.setScalar(base * (1 + p * 0.18));
     }
   });
 

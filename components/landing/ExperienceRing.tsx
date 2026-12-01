@@ -46,9 +46,11 @@ export function ExperienceRing() {
           defaults: { ease: 'none' },
           scrollTrigger: { trigger: element, start: 'top top', end: '+=120%', pin: true, scrub: 0.6, invalidateOnRefresh: true, refreshPriority: 1 },
         })
-          .to(pose.current, { progress: 1, duration: 1 }, 0)
-          .from('.ring-centre > *', { y: 40, opacity: 0, stagger: 0.06, duration: 0.3, ease: 'power2.out' }, 0)
-          .from('.ring-stage', { scale: 0.85, opacity: 0, duration: 0.35, ease: 'power2.out' }, 0);
+          .to(pose.current, { progress: 1, duration: 1 }, 0);
+        // The ring and its title arrive while the section is still scrolling into view, so the screen is never empty.
+        gsap.timeline({ scrollTrigger: { trigger: element, start: 'top 90%', end: 'top 15%', scrub: 0.6 } })
+          .from('.ring-stage', { scale: 0.8, opacity: 0, ease: 'power2.out' }, 0)
+          .from('.ring-centre > *', { y: 40, opacity: 0, stagger: 0.08, ease: 'power2.out' }, 0.1);
       }, element);
       ScrollTrigger.refresh();
       cleanup = () => context.revert();

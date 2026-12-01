@@ -53,13 +53,15 @@ export function Hero() {
         // The headline parts, the card shrinks into the page, and the dumbbell turns away.
         gsap.timeline({
           defaults: { ease: 'none' },
-          scrollTrigger: { trigger: element, start: 'top top', end: '+=100%', pin: true, scrub: 0.6, invalidateOnRefresh: true, refreshPriority: 2 },
+          scrollTrigger: { trigger: element, start: 'top top', end: '+=150%', pin: true, scrub: 0.6, invalidateOnRefresh: true, refreshPriority: 2 },
         })
           .to(pose.current, { progress: 1, duration: 1 }, 0)
-          .to('.hero-line-a', { xPercent: -30, opacity: 0, duration: 0.6 }, 0)
-          .to('.hero-line-b', { xPercent: 30, opacity: 0, duration: 0.6 }, 0)
-          .to('.hero-foot', { y: 60, opacity: 0, duration: 0.35 }, 0)
-          .to('.hero-card', { scale: 0.9, borderRadius: 56, duration: 1 }, 0);
+          .to('.hero-line-a', { xPercent: -30, opacity: 0, duration: 0.35 }, 0)
+          .to('.hero-line-b', { xPercent: 30, opacity: 0, duration: 0.35 }, 0)
+          .to('.hero-foot', { y: 60, opacity: 0, duration: 0.25 }, 0)
+          // While the dumbbell spins, the club's facts fan out around it.
+          .fromTo('.hero-callouts li', { opacity: 0, y: 30, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, stagger: 0.07, duration: 0.25, ease: 'power2.out' }, 0.3)
+          .to('.hero-card', { scale: 0.92, borderRadius: 56, duration: 0.35 }, 0.65);
       }, element);
 
       const move = (event: PointerEvent) => {
@@ -89,6 +91,12 @@ export function Hero() {
           {webgl && <DumbbellScene pose={pose} stage={stage} onReady={() => setReady(true)} />}
           {webgl === false && <Image className="hero-fallback" src="/assets/crown-mark.webp" alt="" width={128} height={67} />}
         </div>
+        <ul className="hero-callouts" aria-hidden="true">
+          <li className="callout-1"><strong>16,000 sq.&nbsp;ft.</strong><span>Anand’s biggest gym</span></li>
+          <li className="callout-2"><strong>Six ways to train</strong><span>Hyrox-style to Zumba</span></li>
+          <li className="callout-3"><strong>Open-air rooftop</strong><span>Training above Anand</span></li>
+          <li className="callout-4"><strong>Steam &amp; sauna</strong><span>Recovery after every session</span></li>
+        </ul>
         <div className="hero-foot">
           <div className="hero-intro hero-rise">
             <p>Anand’s biggest gym. 16,000 sq.&nbsp;ft. of strength, conditioning, rooftop training and recovery on the 4th and 5th floors of H.R. Stone.</p>

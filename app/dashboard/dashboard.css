@@ -292,3 +292,56 @@ button.row-main:hover strong { text-decoration: underline; text-underline-offset
 .split-legend strong { color: var(--ink); font-weight: 600; }
 .split-dot { width: 8px; height: 8px; border-radius: 2px; }
 @media (max-width: 1100px) { .grid-2-1 > .panel > .hbars { flex: none; } }
+.dash-group { display: grid; gap: 2px; }
+.dash-group + .dash-group { margin-top: 12px; }
+.dash-group-label { padding: 0 10px 4px; color: var(--muted); font-size: 12px; font-weight: 600; }
+
+/* ---------- Overview in the style of the reference: coloured stat cards, charts below ---------- */
+.tone-blue { --tone: #2f6bff; } .tone-orange { --tone: #f2711c; } .tone-green { --tone: #1fae5b; }
+.tone-purple { --tone: #9b51e0; } .tone-teal { --tone: #12a6b8; } .tone-gold { --tone: #c3923f; }
+.dash-title-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; }
+.dash-title-row h1 { font-size: 30px; font-weight: 700; letter-spacing: -0.02em; }
+.dash-title-row .page-actions { align-items: center; }
+.date-chip { display: inline-flex; align-items: center; height: 40px; padding: 0 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); font-weight: 600; font-variant-numeric: tabular-nums; }
+.stat-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
+.stat-card {
+  display: grid; gap: 10px; align-content: start; min-height: 132px; padding: 18px 20px;
+  border-radius: 18px; background: var(--surface); color: var(--ink); text-decoration: none;
+  border: 1.5px solid color-mix(in srgb, var(--tone), transparent 45%); border-left: 4px solid var(--tone);
+  transition: transform 200ms, box-shadow 200ms;
+}
+a.stat-card:hover { transform: translateY(-2px); box-shadow: 0 12px 30px -18px color-mix(in srgb, var(--tone), transparent 30%); }
+.stat-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.stat-label { color: var(--muted); font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+.stat-icon { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: color-mix(in srgb, var(--tone), transparent 88%); color: var(--tone); }
+.stat-icon svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.stat-value { font-size: 30px; font-weight: 700; line-height: 1; letter-spacing: -0.02em; }
+.stat-notes { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 12px; font-weight: 600; }
+.note-positive { color: var(--positive); } .note-warning { color: #c77a0a; } .note-negative { color: var(--negative); }
+.note-info { color: #2f6bff; } .note-muted { color: var(--muted); }
+.chart-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.chart-grid-2 > .panel { border-radius: 18px; }
+.line-chart .line-path { fill: none; stroke: var(--tone); stroke-width: 2.5; stroke-linejoin: round; }
+.line-chart .line-area { fill: color-mix(in srgb, var(--tone), transparent 88%); }
+.line-chart .line-dot { fill: var(--tone); stroke: var(--surface); stroke-width: 2; transition: r 120ms; }
+@media (max-width: 1200px) { .stat-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 860px) { .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .chart-grid-2 { grid-template-columns: 1fr; } }
+
+/* ---------- Gymkhana modules ---------- */
+.card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; align-items: start; }
+.card-grid > .panel { display: grid; gap: 10px; }
+.small { font-size: 13px; }
+.bubble { padding: 12px 14px; border-radius: 4px 14px 14px 14px; background: color-mix(in srgb, #25d366, transparent 86%); line-height: 1.5; }
+.field textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--control); border-radius: 6px; background: var(--surface); resize: vertical; }
+.timetable { display: grid; grid-template-columns: repeat(6, minmax(160px, 1fr)); gap: 12px; overflow-x: auto; }
+.day { display: grid; gap: 10px; align-content: start; padding: 14px; }
+.day h2 { font-size: 15px; font-weight: 700; }
+.day.is-today { border-color: var(--gold); }
+.session { display: grid; gap: 4px; padding: 12px; border-radius: 10px; background: var(--raised); }
+.session-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.exercise-list { display: grid; gap: 6px; padding-left: 18px; list-style: decimal; font-size: 13px; }
+.leaderboard { display: grid; gap: 8px; }
+.leaderboard li { display: grid; grid-template-columns: 18px minmax(0, 1fr) 90px 30px; align-items: center; gap: 10px; font-size: 13px; }
+.leaderboard li strong { text-align: right; }
+.rows li.is-done .row-main strong { color: var(--muted); text-decoration: line-through; }
+.rows li > input[type='checkbox'] { width: 18px; height: 18px; accent-color: var(--primary); flex: none; }

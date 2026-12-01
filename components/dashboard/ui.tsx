@@ -213,3 +213,67 @@ export function SplitBar({ parts, onSelect }: { parts: { status: MemberStatus; c
     </div>
   );
 }
+
+export type Tone = 'blue' | 'orange' | 'green' | 'purple' | 'teal' | 'gold';
+const statIcons: Record<string, React.ReactNode> = {
+  members: <><circle cx="9" cy="8" r="3.5" /><path d="M2.5 20c.5-3.6 3-5.5 6.5-5.5s6 1.9 6.5 5.5M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.8c2 .7 3.2 2.4 3.5 5.2" /></>,
+  money: <><rect x="3" y="6" width="18" height="12" rx="2" /><circle cx="12" cy="12" r="2.5" /></>,
+  checkin: <path d="m5 12.5 4.5 4.5L19 7.5" />,
+  enquiry: <><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3.5 6.5 8.5 6.5 8.5-6.5" /></>,
+  renew: <><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3" /><path d="M18 3v4h-4M6 21v-4h4" /></>,
+  classes: <><rect x="3.5" y="4.5" width="17" height="16" rx="2" /><path d="M3.5 9.5h17M8 2.5v4M16 2.5v4" /></>,
+  shop: <><path d="M6 7h12l-1 13H7Z" /><path d="M9 7a3 3 0 0 1 6 0" /></>,
+  expense: <path d="M12 2.5v19M16.5 6H9.8a3.3 3.3 0 0 0 0 6.6h4.4a3.3 3.3 0 0 1 0 6.6H7" />,
+  staff: <><circle cx="12" cy="8" r="3.5" /><path d="M5 20c.6-3.6 3.2-5.5 7-5.5s6.4 1.9 7 5.5" /></>,
+  whatsapp: <path d="M20 11.5a8.5 8.5 0 0 1-12.4 7.6L3 20.5l1.4-4.5A8.5 8.5 0 1 1 20 11.5Z" />,
+};
+
+/** A headline number in a coloured card: label, value, and up to three short status notes underneath. */
+export function StatCard({ label, value, icon, tone, notes = [], href }: {
+  label: string; value: React.ReactNode; icon: string; tone: Tone; notes?: { text: string; tone?: 'positive' | 'warning' | 'negative' | 'info' }[]; href?: string;
+}) {
+  const body = (
+    <>
+      <div className="stat-top"><span className="stat-label">{label}</span><span className="stat-icon"><svg viewBox="0 0 24 24" aria-hidden="true">{statIcons[icon]}</svg></span></div>
+      <strong className="stat-value num">{value}</strong>
+      {notes.length > 0 && <p className="stat-notes">{notes.map((note) => <span key={note.text} className={`note-${note.tone ?? 'muted'}`}>{note.text}</span>)}</p>}
+    </>
+  );
+  return href ? <a className={`stat-card tone-${tone}`} href={href}>{body}</a> : <div className={`stat-card tone-${tone}`}>{body}</div>;
+}
+
+/** A line with a light area and a dot on every point; hovering shows the value. */
+export function LineChart({ data, format, label, tone = 'blue', height = 240 }: { data: { label: string; value: number }[]; format: (value: number) => string; label: string; tone?: Tone; height?: number }) {
+  const [active, setActive] = useState<number | null>(null);
+  const width = 640;
+  const pad = { left: 52, right: 14, top: 20, bottom: 28 };
+  const max = Math.max(1, ...data.map((item) => item.value));
+  const step = niceStep(max);
+  const top = Math.ceil((max * 1.05) / step) * step;
+  const plotH = height - pad.top - pad.bottom;
+  const x = (index: number) => pad.left + ((width - pad.left - pad.right) * index) / Math.max(1, data.length - 1);
+  const y = (value: number) => pad.top + plotH * (1 - value / top);
+  const points = data.map((item, index) => `${x(index)},${y(item.value)}`).join(' ');
+  const ticks = Array.from({ length: Math.round(top / step) + 1 }, (_, index) => index * step);
+  const every = Math.ceil(data.length / 7);
+  return (
+    <svg className={`chart line-chart tone-${tone}`} viewBox={`0 0 ${width} ${height}`} role="img" aria-label={label} onMouseLeave={() => setActive(null)}>
+      {ticks.map((tick) => (
+        <g key={tick}>
+          <line className={tick === 0 ? 'chart-base' : 'chart-grid'} x1={pad.left} x2={width - pad.right} y1={y(tick)} y2={y(tick)} />
+          <text className="chart-tick" x={pad.left - 10} y={y(tick) + 4} textAnchor="end">{format(tick)}</text>
+        </g>
+      ))}
+      <polygon className="line-area" points={`${x(0)},${y(0)} ${points} ${x(data.length - 1)},${y(0)}`} />
+      <polyline className="line-path" points={points} />
+      {data.map((item, index) => (
+        <g key={item.label + index} onMouseEnter={() => setActive(index)}>
+          <rect x={x(index) - 14} y={pad.top} width="28" height={plotH} fill="transparent" />
+          <circle className="line-dot" cx={x(index)} cy={y(item.value)} r={active === index ? 6 : 4} />
+          {active === index && <text className="chart-value" x={x(index)} y={y(item.value) - 12} textAnchor="middle">{format(item.value)}</text>}
+          {index % every === 0 && <text className="chart-tick" x={x(index)} y={height - 8} textAnchor="middle">{item.label}</text>}
+        </g>
+      ))}
+    </svg>
+  );
+}
